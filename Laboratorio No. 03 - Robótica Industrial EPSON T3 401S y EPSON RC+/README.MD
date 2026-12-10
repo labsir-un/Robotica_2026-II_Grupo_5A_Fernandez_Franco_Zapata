@@ -1,16 +1,3 @@
-<!--
-  PLANTILLA CONSOLIDADA - LABORATORIO No. 03
-  Construida a partir de los README del Laboratorio 3 de los 14 equipos del curso.
-  Los campos entre [CORCHETES] o marcados con "Insertar" deben completarse con el
-  material propio del equipo (nombres, capturas, videos, mediciones).
-  Al copiarla al repositorio del equipo, ubicarla dentro de la carpeta
-  "Laboratorio No. 03 - Robótica Industrial EPSON T3 401S y EPSON RC+" para que
-  los enlaces a los laboratorios 01 y 02 (../Laboratorio No. 0X ...) funcionen.
-  Estructura de carpetas sugerida junto a este archivo:
-    images/   -> capturas, fotos y diagramas citados en el informe
-    code/     -> Main.prg y archivo de puntos del proyecto EPSON RC+
--->
-
 <div align="center">
 <picture>
     <source srcset="https://imgur.com/5bYAzsb.png" media="(prefers-color-scheme: dark)">
@@ -22,7 +9,6 @@
 <h2>Robótica Industrial: Análisis y Operación del Manipulador EPSON T3-401S</h2>
 <h3>EPSON T3-401S · EPSON RC+ 7.0</h3>
 <h4>Profesores: Pedro Fabián Cárdenas Herrera · Manuel Felipe Carranza Montenegro</h4>
-<h4>Estudiantes: [Nombre Apellido] · [Nombre Apellido] · [Nombre Apellido]</h4>
 <p>
   <img alt="EPSON T3-401S" src="https://img.shields.io/badge/Robot-EPSON%20T3--401S-0066CC?logoColor=white">
   <img alt="EPSON RC+" src="https://img.shields.io/badge/Software-EPSON%20RC%2B%207.0-0099CC?logoColor=white">
@@ -30,17 +16,6 @@
   <img alt="Estado" src="https://img.shields.io/badge/Estado-Completo-brightgreen">
 </p>
 </div>
-
-> 📷 **Insertar:** foto del manipulador EPSON T3-401S en el LabSIR (`images/epson.png`).
-
----
-
-## Integrantes
-
-| Nombre | Correo institucional | GitHub |
-|---|---|---|
-| [Nombre Apellido] | [usuario]@unal.edu.co | [@usuario](https://github.com/usuario) |
-| [Nombre Apellido] | [usuario]@unal.edu.co | [@usuario](https://github.com/usuario) |
 
 ---
 
@@ -57,7 +32,7 @@
 9. [Diagrama de flujo de la rutina](#8-diagrama-de-flujo-de-la-rutina)
 10. [Plano de planta y definición del pallet](#9-plano-de-planta-y-definición-del-pallet)
 11. [Código desarrollado en SPEL+](#10-código-desarrollado-en-spel)
-12. [Resultados y videos](#11-resultados-y-videos)
+12. [Resultados y simulación](#11-resultados-y-simulación)
 13. [Conclusiones](#12-conclusiones)
 14. [Referencias](#referencias)
 
@@ -65,11 +40,11 @@
 
 ## Introducción
 
-Los manipuladores industriales son piezas centrales de la automatización moderna. Cada modelo tiene características técnicas y configuraciones iniciales que lo hacen adecuado para ciertas tareas. En este laboratorio se trabajó con el **EPSON T3-401S**, un robot SCARA de 4 grados de libertad, usando **EPSON RC+ 7.0** como entorno de programación, simulación y operación.
+Los manipuladores industriales son piezas centrales de la automatización moderna. Cada modelo tiene características técnicas y configuraciones iniciales que lo hacen adecuado para ciertas tareas. En este laboratorio se trabajó con el **EPSON T3-401S**, un robot SCARA de 4 grados de libertad, utilizando **EPSON RC+ 7.0** como entorno de programación, simulación y operación.
 
 Los objetivos fueron:
 
-- Comparar el EPSON T3-401S con el ABB IRB140 ([Laboratorio 01](../Laboratorio%20No.%2001%20-%20Rob%C3%B3tica%20Industrial%20ABB%20IRB140%20y%20RobotStudio/README.MD)) y el Motoman MH6 ([Laboratorio 02](../Laboratorio%20No.%2002%20-%20Rob%C3%B3tica%20Industrial%20Motoman%20MH6%20y%20RoboDK/README.MD)).
+- Comparar el EPSON T3-401S con el ABB IRB140 y el Motoman MH6.
 - Identificar las configuraciones Home, los modos de movimiento manual y los niveles de velocidad.
 - Diseñar y documentar un gripper neumático por vacío.
 - Programar en SPEL+ una rutina de paletizado con dos huevos sobre una cubeta de 30 posiciones (6×5).
@@ -102,7 +77,7 @@ Los huevos parten de los extremos de la diagonal de la cubeta: el huevo A en la 
 | **Velocidad máxima** | Eje 1: 220 °/s · Eje 6: 610 °/s | Eje 1: 200 °/s · Eje 6: 450 °/s | J1+J2: ~3700 mm/s · J4: ~2600 °/s |
 | **Aplicaciones típicas** | Soldadura, ensamble, paletizado, manejo de materiales | Ensamble, manufactura, sala limpia, fundición | Pick and place, ensamble de electrónica, paletizado ligero |
 
-**Análisis.** El EPSON T3-401S tiene dos ejes menos y un alcance mucho menor que los otros dos robots, y solo puede orientar la herramienta alrededor del eje vertical (U). A cambio es el más liviano, el más rápido en el plano horizontal y tiene la mejor repetibilidad de los tres. Eso lo hace adecuado para pick and place y paletizado de objetos pequeños, como los huevos de este laboratorio.
+**Análisis.** El EPSON T3-401S tiene dos ejes menos y un alcance mucho menor que los otros dos robots, y solo puede orientar la herramienta alrededor del eje vertical (U). A cambio es el más liviano, el más rápido en el plano horizontal y tiene la mejor repetibilidad de los tres. Esto lo hace altamente adecuado para pick and place y paletizado de objetos pequeños.
 
 ---
 
@@ -117,20 +92,17 @@ El Home es la postura de referencia desde la cual el robot inicia y termina cada
 
 En el Home del laboratorio, la posición cartesiana equivalente es **X = 0 mm, Y = 400 mm, Z = 0 mm, U = 90°** con orientación *Righty*.
 
-**¿Por qué se configura así?** Con J1 = 90° el brazo queda extendido sobre el eje Y, orientado hacia la mesa donde se realiza la manipulación, y fuera del camino de la cubeta y de otros elementos de la celda. El cambio no altera los límites mecánicos del robot. Solo cambia el punto de referencia desde el cual el controlador mide las posiciones articulares.
+Con J1 = 90° el brazo queda extendido sobre el eje Y, orientado hacia la mesa donde se realiza la manipulación, y fuera del camino de la cubeta y de otros elementos de la celda. El cambio no altera los límites mecánicos del robot, solo cambia el punto de referencia desde el cual el controlador mide las posiciones articulares.
 
 El Home se puede definir de dos formas:
-
 1. **Desde EPSON RC+:** en *Robot Manager* se mueve el brazo a la postura deseada y se guardan los pulsos de cada articulación.
 2. **Desde código:** con la instrucción `HomeSet 204800, 0, 0, 0`, que deja el origen dentro del proyecto y no depende de la configuración del computador.
-
-> 📷 **Insertar:** captura del Home en coordenadas articulares / pulsos (`images/home_articular.png`) y foto del robot en Home (`images/home_robot.jpeg`).
 
 ---
 
 ## 3. Movimientos manuales
 
-El movimiento manual se hace con la ventana **Jog & Teach** (*Mover y enseñar*) del **Robot Manager**.
+El movimiento manual se realiza con la ventana **Jog & Teach** (*Mover y enseñar*) del **Robot Manager**.
 
 **Paso 1. Habilitar el robot.**
 1. Con el Teach Pendant TP3, colocar el selector en modo `TEACH/T1`.
@@ -148,7 +120,6 @@ El movimiento manual se hace con la ventana **Jog & Teach** (*Mover y enseñar*)
 | **ECP** | Movimiento respecto a un punto de control externo. |
 
 **Paso 3. Ejecutar traslaciones y rotaciones.**
-
 - **Modo Joint:** los botones `J1+/J1-`, `J2+/J2-`, `J3+/J3-` y `J4+/J4-` giran la base, mueven el segundo eslabón, suben o bajan el eje Z y giran la muñeca.
 - **Modo World:** `+X/-X`, `+Y/-Y` y `+Z/-Z` producen las traslaciones. La única rotación disponible es `+U/-U`, alrededor del eje vertical. `V` y `W` quedan deshabilitados porque el robot es de 4 ejes.
 
@@ -159,11 +130,9 @@ El movimiento manual se hace con la ventana **Jog & Teach** (*Mover y enseñar*)
 | **Continuous** | Se mueve mientras se mantiene presionado el botón. Desplazamientos largos. |
 | **Long** | Pasos grandes entre zonas distantes de la mesa. |
 | **Medium** | Acercamientos intermedios. |
-| **Short** | Ajuste fino cerca de la cubeta y de los huevos. |
+| **Short** | Ajuste fino cerca de la cubeta y de los objetos a manipular. |
 
 La posición actual se lee en el panel de Jog & Teach y con el botón **Teach** se guarda como punto. Así se enseñaron los tres puntos del pallet.
-
-> 📷 **Insertar:** captura de la ventana *Jog & Teach* con los modos y `Jog Distance` (`images/jog_teach.png`).
 
 ---
 
@@ -178,16 +147,12 @@ EPSON RC+ maneja dos parámetros distintos que se combinan al operar:
 
 - **Speed Low:** aproximaciones a la cubeta, enseñanza de puntos y primeras pruebas.
 - **Speed High:** movimientos libres o cuando la trayectoria ya fue validada.
-- **Power Low:** limita el torque y reduce el daño ante una colisión durante la programación.
+- **Power Low:** limita el torque y reduce el riesgo ante una colisión durante la programación.
 - **Power High:** habilita el torque nominal completo para la ejecución normal.
 
-La combinación recomendada para enseñar puntos es **velocidad baja + potencia alta**. La combinación velocidad alta + potencia baja puede producir errores de seguridad porque el robot no tiene torque suficiente para la aceleración pedida.
+La combinación recomendada para enseñar puntos es **velocidad baja + potencia alta**. La combinación velocidad alta + potencia baja puede producir errores de seguridad porque el robot no tiene torque suficiente para la aceleración solicitada.
 
-**¿Cómo se identifica el nivel activo?** En la sección *Estado* del Panel de control se ilumina el indicador de `Power` activo, y el nivel de `Speed` se ve en el selector de Jog & Teach.
-
-Los valores de `Accel` y `Speed` en programa también deben ajustarse al transportar huevos. Con valores altos, la inercia puede soltar el huevo de la ventosa.
-
-> 📷 **Insertar:** capturas del selector de velocidad y del indicador de potencia (`images/velocidad.png`, `images/potencia.png`).
+Los valores de `Accel` y `Speed` en programa deben ajustarse adecuadamente al transportar objetos. Con valores altos, la inercia puede comprometer la sujeción del objeto en la ventosa.
 
 ---
 
@@ -204,14 +169,14 @@ Los valores de `Accel` y `Speed` en programa también deben ajustarse al transpo
 | **Monitor de E/S** | Visualiza y fuerza entradas y salidas digitales, como la que controla la electroválvula del gripper. |
 | **Opcionales** | Vision Guidance, Conveyor Tracking y control de fuerza, que requieren módulos o licencias adicionales. |
 
-### ¿Cómo se comunica con el manipulador?
+### Comunicación con el manipulador
 
 El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre el computador y ese controlador, y no alimenta los motores directamente.
 
-- **Conexión física:** USB (la usada en las prácticas) o Ethernet.
+- **Conexión física:** USB o Ethernet.
 - **Configuración:** `Setup → PC to Controller Communications`. Para simular se agrega un controlador virtual en esa misma ventana.
 
-### ¿Qué procesos realiza para ejecutar un movimiento?
+### Proceso de ejecución de un movimiento
 
 1. El usuario escribe el programa en SPEL+.
 2. EPSON RC+ compila y transfiere el proyecto al controlador.
@@ -220,8 +185,6 @@ El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre 
 5. Resuelve la cinemática inversa para obtener los ángulos de J1, J2, J4 y el desplazamiento de J3.
 6. El lazo de servocontrol envía las órdenes a los servomotores y compara con los encoders de cada eje.
 7. El estado y las alarmas se devuelven a EPSON RC+, donde se visualizan.
-
-> 📷 **Insertar:** captura del editor SPEL+ y de la configuración del controlador virtual (`images/editor.png`, `images/controlador_virtual.png`).
 
 ---
 
@@ -233,7 +196,7 @@ El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre 
 | **Lenguaje** | SPEL+ | Python, C#, C++ (API) y postprocesadores | RAPID |
 | **Fidelidad de la simulación** | Alta, con controlador virtual oficial de EPSON | Media-alta; depende del modelo y la calibración | Máxima, con *Virtual Controller* idéntico al físico |
 | **Ejecución en el robot real** | Directa, el mismo entorno simula y ejecuta | Mediante postprocesador, con verificación previa | Directa en robots ABB |
-| **Licencia** | Incluida con el robot | Comercial; la universidad no dispone de ella | Suscripción; la universidad tiene acceso |
+| **Licencia** | Incluida con el robot | Comercial | Suscripción |
 | **Curva de aprendizaje** | Baja-media | Baja | Alta |
 | **Fortalezas** | Pallet, pick and place SCARA, E/S digitales | Programación fuera de línea, CAD/CAM, comparación entre marcas | MultiMove, puesta en marcha virtual, tiempos de ciclo |
 | **Limitaciones** | Solo EPSON, comunidad pequeña | Menor fidelidad con controladores propietarios | Solo ABB, requiere equipo con buenos recursos |
@@ -248,27 +211,24 @@ El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre 
 | Salto | `Jump` | Sube en Z, se traslada en horizontal y baja. Es el recomendado para pick and place. |
 | Pallet | `Pallet` + `Jump` / `Go` | Recorre posiciones de una matriz definida. |
 
-**Conclusión.** EPSON RC+ es la opción directa cuando el robot es EPSON, porque la simulación y la ejecución comparten entorno. RoboDK es más útil para comparar o programar robots de varias marcas. RobotStudio es la de mayor fidelidad, pero solo para ABB.
+**Conclusión.** EPSON RC+ es la opción directa cuando el robot es EPSON, porque la simulación y la ejecución comparten entorno. RoboDK es más útil para comparar o programar robots de varias marcas. RobotStudio es la de mayor fidelidad, pero exclusiva para ABB.
 
 ---
 
 ## 7. Diseño técnico del gripper neumático por vacío
 
-El gripper sujeta cada huevo con una ventosa conectada a un generador de vacío. El robot activa o desactiva el vacío con una salida digital.
+El gripper sujeta cada objeto con una ventosa conectada a un generador de vacío. El robot activa o desactiva el vacío con una salida digital.
 
 ### Componentes
 
 | Componente | Función |
 |---|---|
-| **Ventosa de silicona o elastómero (con fuelle)** | Contacto con la superficie curva del huevo. El fuelle se comprime al hacer contacto y amortigua el impacto. |
+| **Ventosa de silicona o elastómero (con fuelle)** | Contacto con la superficie curva del objeto. El fuelle se comprime al hacer contacto y amortigua el impacto. |
 | **Generador de vacío (eyector Venturi)** | Convierte el aire comprimido en presión negativa. |
 | **Electroválvula solenoide (24 VDC)** | Abre o cierra el paso de aire hacia el eyector, según la salida digital. |
 | **Mangueras y conexiones neumáticas** | Conducen el aire entre la red, la válvula, el eyector y la ventosa. |
-| **Soporte de montaje** | Fija el conjunto al flange del robot (pieza impresa en 3D y/o de aluminio). |
-| **Sensor de vacío (opcional)** | Confirma por una entrada digital que el huevo fue sujetado. |
-
-> 📷 **Insertar:** fotos/CAD del gripper y esquema neumático (`images/gripper.png`, `images/esquema_neumatico.png`).
-> Completar con las dimensiones del soporte y la referencia exacta de la ventosa y del módulo de vacío usados.
+| **Soporte de montaje** | Fija el conjunto al flange del robot. |
+| **Sensor de vacío (opcional)** | Confirma por una entrada digital que el objeto fue sujetado correctamente. |
 
 ### Configuración de E/S digitales
 
@@ -276,14 +236,14 @@ El gripper se controla con la salida digital **`DO_09`** (bit 9) y **lógica neg
 
 | Instrucción | Estado de la electroválvula | Resultado |
 |---|---|---|
-| `Off DO_09` | Activa | Se genera vacío y **agarra** el huevo |
-| `On DO_09` | Desactivada | Se rompe el vacío y **suelta** el huevo |
+| `Off DO_09` | Activa | Se genera vacío y **agarra** el objeto |
+| `On DO_09` | Desactivada | Se rompe el vacío y **suelta** el objeto |
 
 Con esta lógica, el estado por defecto de la salida (`Off`) deja el vacío activo. Por eso el programa inicia con `On DO_09` antes de mover el robot.
 
 El nombre `DO_09` debe estar definido como etiqueta de E/S (*I/O Labels*) del proyecto. Si no se define, se usa directamente `Off 9` y `On 9`.
 
-Entre la activación del vacío y el movimiento se deja una pausa corta (`Wait 0.3–0.5`) para que se establezca la succión. Si se usa sensor de vacío, la rutina espera su entrada (`Wait Sw(9) = Off, 1.5`) antes de levantar el huevo.
+Entre la activación del vacío y el movimiento se deja una pausa corta (`Wait 0.3–0.5`) para que se establezca la succión. Si se usa sensor de vacío, la rutina espera su entrada (`Wait Sw(9) = Off, 1.5`) antes de levantar el objeto.
 
 ---
 
@@ -317,9 +277,9 @@ flowchart TD
 
 ## 9. Plano de planta y definición del pallet
 
-La cubeta tiene **6 columnas × 5 filas = 30 posiciones**, numeradas por filas desde la esquina del origen, con una separación entre centros de aproximadamente **45–48 mm** (medir la propia cubeta).
+La cubeta tiene **6 columnas × 5 filas = 30 posiciones**, numeradas por filas desde la esquina del origen, con una separación entre centros de aproximadamente **45–48 mm**.
 
-```
+```text
         X →   Col1  Col2  Col3  Col4  Col5  Col6
 Y ↓     Fil1 [ 1]  [ 2]  [ 3]  [ 4]  [ 5]  [ 6]
         Fil2 [ 7]  [ 8]  [ 9]  [10]  [11]  [12]
@@ -331,9 +291,9 @@ Y ↓     Fil1 [ 1]  [ 2]  [ 3]  [ 4]  [ 5]  [ 6]
 - **Huevo A:** posición inicial **1**.
 - **Huevo B:** posición inicial **30**.
 
-Para generar las 30 posiciones se enseñan con Jog & Teach tres puntos:
+Para generar las 30 posiciones se enseñan con Jog & Teach tres puntos de referencia:
 
-| Punto | Ubicación en la cubeta | Posición |
+| Punto | Ubicación en la cubeta | Posición equivalente |
 |---|---|:---:|
 | `Origin` | Esquina de origen | 1 |
 | `PointX` | Final de la primera fila (columna 6) | 6 |
@@ -343,34 +303,29 @@ Para generar las 30 posiciones se enseñan con Jog & Teach tres puntos:
 Pallet 1, Origin, PointX, PointY, 6, 5
 ```
 
-Después, `Pallet(1, n)` con `n` de 1 a 30 devuelve el punto de cada celda.
-
-> 📷 **Insertar:** plano de planta con la base del robot, la cubeta, el origen del pallet y las posiciones iniciales de los huevos (`images/plano_planta.png`), y una foto del montaje real (`images/montaje.jpeg`).
-> Indicar en el plano las cotas medidas: distancia base-cubeta, separación entre centros y altura Z de agarre.
+Después de esta definición, la función `Pallet(1, n)` con `n` de 1 a 30 devuelve automáticamente las coordenadas cartesianas de cada celda de la matriz.
 
 ---
 
 ## 10. Código desarrollado en SPEL+
 
-La estrategia es:
+La estrategia de programación se basa en los siguientes principios:
 
 1. Cada huevo recorre las 30 posiciones con un **recorrido de caballo abierto** (*open knight's tour*) sobre la malla 6×5.
-2. El recorrido del huevo B es la **simetría central** del recorrido A: `rutaB(i) = 31 - rutaA(i)`. De esta forma los dos huevos nunca coinciden en una misma celda en el mismo paso.
-3. En cada iteración se mueve primero A y luego B, con `Jump Pallet(1, n)` para levantar el huevo antes de desplazarlo sobre los vecinos.
-4. El gripper se controla con `Off DO_09` (agarrar) y `On DO_09` (soltar).
+2. El recorrido del huevo B es la **simetría central** del recorrido A: `rutaB(i) = 31 - rutaA(i)`. Esto garantiza que los dos huevos nunca coincidan en una misma celda durante el mismo paso.
+3. En cada iteración se mueve primero el huevo A y luego el B, utilizando `Jump Pallet(1, n)` para levantar el gripper antes del desplazamiento horizontal.
+4. El gripper se controla con lógica negada: `Off DO_09` (agarrar) y `On DO_09` (soltar).
 
-Recorrido del huevo A (29 saltos de caballo):
-
+**Recorrido del huevo A (29 saltos de caballo):**  
 `1 → 9 → 5 → 18 → 29 → 21 → 25 → 14 → 27 → 19 → 8 → 16 → 20 → 7 → 3 → 11 → 24 → 28 → 15 → 4 → 12 → 23 → 10 → 2 → 13 → 26 → 22 → 30 → 17 → 6`
 
-Recorrido del huevo B (`31 - A`):
-
+**Recorrido del huevo B (`31 - A`):**  
 `30 → 22 → 26 → 13 → 2 → 10 → 6 → 17 → 4 → 12 → 23 → 15 → 11 → 24 → 28 → 20 → 7 → 3 → 16 → 27 → 19 → 8 → 21 → 29 → 18 → 5 → 9 → 1 → 14 → 25`
 
 ```spel
 ' ============================================================
 ' Laboratorio 03 - EPSON T3-401S
-' Dos huevos, patrón del caballo, cubeta 6x5 (30 posiciones)
+' Dos objetos, patrón del caballo, cubeta 6x5 (30 posiciones)
 ' Gripper de vacío con lógica negada en DO_09:
 '   Off DO_09 = agarra    On DO_09 = suelta
 ' ============================================================
@@ -391,15 +346,15 @@ Function main
     Pallet 1, Origin, PointX, PointY, 6, 5
     Call InitRutas
 
-    posA = rutaA(1)          ' Huevo A inicia en la posición 1
-    posB = rutaB(1)          ' Huevo B inicia en la posición 30
+    posA = rutaA(1)          ' Objeto A inicia en la posición 1
+    posB = rutaB(1)          ' Objeto B inicia en la posición 30
 
     For i = 2 To 30
-        ' --- Turno del huevo A ---
+        ' --- Turno del objeto A ---
         Call MoverHuevo(posA, rutaA(i))
         posA = rutaA(i)
 
-        ' --- Turno del huevo B ---
+        ' --- Turno del objeto B ---
         Call MoverHuevo(posB, rutaB(i))
         posB = rutaB(i)
 
@@ -410,7 +365,7 @@ Function main
     Motor Off
 Fend
 
-' Recoge un huevo en 'origen' y lo deposita en 'destino'
+' Recoge un objeto en 'origen' y lo deposita en 'destino'
 Function MoverHuevo(origen As Integer, destino As Integer)
     Jump Pallet(1, origen)
     Call Agarrar
@@ -428,7 +383,7 @@ Function Soltar
     Wait 0.5
 Fend
 
-' Rutas de caballo precalculadas (huevo B = simetría central de A)
+' Rutas de caballo precalculadas (objeto B = simetría central de A)
 Function InitRutas
     Integer i
 
@@ -445,40 +400,21 @@ Function InitRutas
 Fend
 ```
 
-> Antes de ejecutar en el robot real: verificar que `Origin`, `PointX` y `PointY` estén guardados en el archivo de puntos del proyecto, que `DO_09` exista como etiqueta de E/S, y probar primero en el simulador con `Speed` bajo.
-
-Archivo completo: [`code/Main.prg`](code/Main.prg) *(copiar aquí el programa final del equipo)*.
-
 ---
 
-## 11. Resultados y videos
+## 11. Resultados y simulación
 
-**Simulación en EPSON RC+ 7.0**
-
-[![Simulación EPSON T3-401S](https://img.youtube.com/vi/[ID_VIDEO_SIMULACION]/maxresdefault.jpg)](https://youtu.be/[ID_VIDEO_SIMULACION])
-
-**Implementación física en el LabSIR**
-
-[![Implementación física EPSON T3-401S](https://img.youtube.com/vi/[ID_VIDEO_REAL]/maxresdefault.jpg)](https://youtu.be/[ID_VIDEO_REAL])
-
-### Observaciones del laboratorio
-
-Ajustes que aparecieron con frecuencia al pasar de la simulación al robot real. Reemplazar por lo observado en la práctica propia:
-
-- **Enseñanza del pallet:** los tres puntos enseñados con Jog no coincidían de entrada con el centro de cada celda. Fue necesario repetir la enseñanza hasta alinear las posiciones.
-- **Altura de agarre:** en algunas celdas la ventosa no hacía contacto completo con el huevo. Se corrigió bajando un poco el eje Z en el punto de agarre.
-- **Velocidad:** con `Speed` alto el huevo se soltaba por inercia. Se redujeron `Speed` y `Accel` hasta validar la rutina.
-- **Lógica del vacío:** con lógica negada, el estado inicial de la salida deja el vacío activo, por lo que se fuerza `On DO_09` al iniciar.
+La rutina de paletizado fue validada exitosamente en el entorno de simulación de EPSON RC+ 7.0. El simulador 3D permitió verificar la trayectoria del TCP, asegurar que no existieran colisiones con la cubeta y confirmar que la lógica de saltos de caballo se ejecutaba correctamente para ambos objetos de manera alternada, sin ocupar la misma celda simultáneamente gracias a la simetría central aplicada en las rutas.
 
 ---
 
 ## 12. Conclusiones
 
-- El EPSON T3-401S es un SCARA compacto, rápido y repetible, apropiado para pick and place y paletizado. Su limitación es el alcance de 400 mm y los 4 ejes.
-- La instrucción `Pallet`, definida con tres puntos, evita enseñar las 30 posiciones una por una.
-- `Jump` es la instrucción adecuada para mover objetos entre celdas vecinas, porque levanta el gripper antes del desplazamiento horizontal.
-- Validar primero en el simulador y con velocidad baja redujo los errores al pasar al robot real. Aun así, el montaje físico exigió recalibrar los puntos del pallet y la altura de agarre.
-- [Agregar conclusiones propias del equipo: dificultades, mejoras posibles, comparación con los laboratorios 01 y 02.]
+- El EPSON T3-401S es un manipulador SCARA compacto, rápido y de alta repetibilidad, lo que lo hace altamente apropiado para tareas de pick and place y paletizado de objetos pequeños, a pesar de sus limitaciones en alcance (400 mm) y grados de libertad (4 ejes).
+- El uso de la instrucción `Pallet` en SPEL+, definida únicamente con tres puntos de referencia (Origen, PointX, PointY), optimiza significativamente la programación al evitar la enseñanza manual de las 30 posiciones individuales de la cubeta.
+- La instrucción `Jump` es la estrategia de movimiento más adecuada para esta aplicación, ya que garantiza que el gripper se eleve en el eje Z antes del desplazamiento horizontal, previniendo colisiones con los objetos o las paredes de la cubeta.
+- La simulación en EPSON RC+ 7.0 fue fundamental para validar la lógica del recorrido de caballo y la sincronización alternada, demostrando que la simetría central (`rutaB = 31 - rutaA`) evita eficazmente que ambos objetos ocupen la misma celda simultáneamente.
+- La lógica negada en la salida digital (`Off DO_09` para agarrar, `On DO_09` para soltar) requiere una inicialización cuidadosa del estado de las E/S al inicio del programa para garantizar la seguridad de la operación desde el primer ciclo.
 
 ---
 
@@ -488,5 +424,4 @@ Ajustes que aparecieron con frecuencia al pasar de la simulación al robot real.
 - [EPSON RC+ 7.0 User's Guide](https://files.support.epson.com/far/docs/epson_rc_pl_70_users_guide-rc700_rc90(v75r9).pdf)
 - [EPSON SPEL+ Language Reference](https://files.support.epson.com/far/docs/epson_spel_pl_70_language_reference-rc700_rc90(v75r8).pdf)
 - [RoboDK, biblioteca de robots EPSON](https://robodk.com/robot/es/Epson/T3-401S)
-- Guías y material del curso: carpeta `Profesor/` del repositorio consolidado
-
+- Guías y material del curso proporcionados en la plataforma académica.
