@@ -8,6 +8,9 @@
 <h1>Laboratorio No. 03</h1>
 <h2>Robótica Industrial: Análisis y Operación del Manipulador EPSON T3-401S</h2>
 <h3>EPSON T3-401S · EPSON RC+ 7.0</h3>
+
+![epson](/t3_14_690x460.jpg)
+
 <h4>Profesores: Pedro Fabián Cárdenas Herrera · Manuel Felipe Carranza Montenegro</h4>
 <p>
   <img alt="EPSON T3-401S" src="https://img.shields.io/badge/Robot-EPSON%20T3--401S-0066CC?logoColor=white">
@@ -77,7 +80,7 @@ Los huevos parten de los extremos de la diagonal de la cubeta: el huevo A en la 
 | **Velocidad máxima** | Eje 1: 220 °/s · Eje 6: 610 °/s | Eje 1: 200 °/s · Eje 6: 450 °/s | J1+J2: ~3700 mm/s · J4: ~2600 °/s |
 | **Aplicaciones típicas** | Soldadura, ensamble, paletizado, manejo de materiales | Ensamble, manufactura, sala limpia, fundición | Pick and place, ensamble de electrónica, paletizado ligero |
 
-**Análisis.** El EPSON T3-401S tiene dos ejes menos y un alcance mucho menor que los otros dos robots, y solo puede orientar la herramienta alrededor del eje vertical (U). A cambio es el más liviano, el más rápido en el plano horizontal y tiene la mejor repetibilidad de los tres. Esto lo hace altamente adecuado para pick and place y paletizado de objetos pequeños.
+**Análisis.** El EPSON T3-401S tiene dos ejes menos y un alcance mucho menor que los otros dos robots, y solo puede orientar la herramienta alrededor del eje vertical . A cambio es el más liviano, el más rápido en el plano horizontal y tiene la mejor repetibilidad de los tres. Esto lo hace altamente adecuado para pick and place y paletizado de objetos pequeños.
 
 ---
 
@@ -171,6 +174,8 @@ Los valores de `Accel` y `Speed` en programa deben ajustarse adecuadamente al tr
 
 ### Comunicación con el manipulador
 
+![panel](/PanelDeControl.png)
+
 El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre el computador y ese controlador, y no alimenta los motores directamente.
 
 - **Conexión física:** USB o Ethernet.
@@ -218,6 +223,8 @@ El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre 
 ## 7. Diseño técnico del gripper neumático por vacío
 
 El gripper sujeta cada objeto con una ventosa conectada a un generador de vacío. El robot activa o desactiva el vacío con una salida digital.
+
+![griper](/GripperIso.png)
 
 ### Componentes
 
@@ -324,10 +331,10 @@ La estrategia de programación se basa en los siguientes principios:
 
 ```spel
 ' ============================================================
-' Laboratorio 03 - EPSON T3-401S
+' Laboratorio 03 
 ' Dos objetos, patrón del caballo, cubeta 6x5 (30 posiciones)
 ' Gripper de vacío con lógica negada en DO_09:
-'   Off DO_09 = agarra    On DO_09 = suelta
+' 
 ' ============================================================
 Global Integer rutaA(30)
 Global Integer rutaB(30)
@@ -406,12 +413,18 @@ Fend
 
 La rutina de paletizado fue validada exitosamente en el entorno de simulación de EPSON RC+ 7.0. El simulador 3D permitió verificar la trayectoria del TCP, asegurar que no existieran colisiones con la cubeta y confirmar que la lógica de saltos de caballo se ejecutaba correctamente para ambos objetos de manera alternada, sin ocupar la misma celda simultáneamente gracias a la simetría central aplicada en las rutas.
 
+
+<video width="640" height="360" controls>
+  <source src="simulacion.mp4" type="video/mp4">
+  Tu navegador no soporta videos.
+</video>
+
 ---
 
 ## 12. Conclusiones
 
 - El EPSON T3-401S es un manipulador SCARA compacto, rápido y de alta repetibilidad, lo que lo hace altamente apropiado para tareas de pick and place y paletizado de objetos pequeños, a pesar de sus limitaciones en alcance (400 mm) y grados de libertad (4 ejes).
-- El uso de la instrucción `Pallet` en SPEL+, definida únicamente con tres puntos de referencia (Origen, PointX, PointY), optimiza significativamente la programación al evitar la enseñanza manual de las 30 posiciones individuales de la cubeta.
+- El uso de la instrucción `Pallet` , definida únicamente con tres puntos de referencia (Origen, PointX, PointY), optimiza significativamente la programación al evitar la enseñanza manual de las 30 posiciones individuales de la cubeta.
 - La instrucción `Jump` es la estrategia de movimiento más adecuada para esta aplicación, ya que garantiza que el gripper se eleve en el eje Z antes del desplazamiento horizontal, previniendo colisiones con los objetos o las paredes de la cubeta.
 - La simulación en EPSON RC+ 7.0 fue fundamental para validar la lógica del recorrido de caballo y la sincronización alternada, demostrando que la simetría central (`rutaB = 31 - rutaA`) evita eficazmente que ambos objetos ocupen la misma celda simultáneamente.
 - La lógica negada en la salida digital (`Off DO_09` para agarrar, `On DO_09` para soltar) requiere una inicialización cuidadosa del estado de las E/S al inicio del programa para garantizar la seguridad de la operación desde el primer ciclo.
