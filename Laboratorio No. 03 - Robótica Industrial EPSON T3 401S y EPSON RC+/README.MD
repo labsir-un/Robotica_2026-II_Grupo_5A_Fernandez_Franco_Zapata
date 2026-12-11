@@ -9,7 +9,11 @@
 <h2>Robótica Industrial: Análisis y Operación del Manipulador EPSON T3-401S</h2>
 <h3>EPSON T3-401S · EPSON RC+ 7.0</h3>
 
-![epson](/src/epson.jpg)
+<p align="center">
+  <img src="src/epson.jpg" alt="Manipulador EPSON T3-401S" width="85%">
+  <br>
+  <em><strong>Figura 1.</strong> Manipulador EPSON T3-401S.</em>
+</p>
 
 <h4>Profesores: Pedro Fabián Cárdenas Herrera · Manuel Felipe Carranza Montenegro</h4>
 <p>
@@ -174,7 +178,11 @@ Los valores de `Accel` y `Speed` en programa deben ajustarse adecuadamente al tr
 
 ### Comunicación con el manipulador
 
-![panel](/src/PanelDeControl.png)
+<p align="center">
+  <img src="src/PanelDeControl.png" alt="Manipulador EPSON T3-401S" width="85%">
+  <br>
+  <em><strong>Figura 2.</strong> Administrador del robot.</em>
+</p>
 
 El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre el computador y ese controlador, y no alimenta los motores directamente.
 
@@ -224,7 +232,11 @@ El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre 
 
 El gripper sujeta cada objeto con una ventosa conectada a un generador de vacío. El robot activa o desactiva el vacío con una salida digital.
 
-![griper](/src/GripperIso.png)
+<p align="center">
+  <img src="src/GripperIso.png" alt="Manipulador EPSON T3-401S" width="85%">
+  <br>
+  <em><strong>Figura 3.</strong> imagen del cad del gripper.</em>
+</p>
 
 ### Componentes
 
@@ -413,11 +425,9 @@ Fend
 
 La rutina de paletizado fue validada exitosamente en el entorno de simulación de EPSON RC+ 7.0. El simulador 3D permitió verificar la trayectoria del TCP, asegurar que no existieran colisiones con la cubeta y confirmar que la lógica de saltos de caballo se ejecutaba correctamente para ambos objetos de manera alternada, sin ocupar la misma celda simultáneamente gracias a la simetría central aplicada en las rutas.
 
+![Ver presentacion](./src/epson.jpg)](.src/simulacion.mp4)
 
-<video width="640" height="360" controls>
-  <source src="src/simulacion.mp4" type="video/mp4">
-  Tu navegador no soporta videos.
-</video>
+
 
 ---
 
