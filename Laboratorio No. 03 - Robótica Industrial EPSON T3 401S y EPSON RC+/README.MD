@@ -425,8 +425,9 @@ Fend
 
 La rutina de paletizado fue validada exitosamente en el entorno de simulación de EPSON RC+ 7.0. El simulador 3D permitió verificar la trayectoria del TCP, asegurar que no existieran colisiones con la cubeta y confirmar que la lógica de saltos de caballo se ejecutaba correctamente para ambos objetos de manera alternada, sin ocupar la misma celda simultáneamente gracias a la simetría central aplicada en las rutas.
 
-![Ver presentacion](./src/epson.jpg)](.src/simulacion.mp4)
-
+<video width="640" controls>
+  <source src="./src/simulacion.mp4" type="video/mp4">
+</video>
 
 
 ---
