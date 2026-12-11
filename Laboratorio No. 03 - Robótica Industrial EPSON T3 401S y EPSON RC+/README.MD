@@ -9,7 +9,7 @@
 <h2>Robótica Industrial: Análisis y Operación del Manipulador EPSON T3-401S</h2>
 <h3>EPSON T3-401S · EPSON RC+ 7.0</h3>
 
-![epson](/t3_14_690x460.jpg)
+![epson](/src/epson.jpg)
 
 <h4>Profesores: Pedro Fabián Cárdenas Herrera · Manuel Felipe Carranza Montenegro</h4>
 <p>
@@ -174,7 +174,7 @@ Los valores de `Accel` y `Speed` en programa deben ajustarse adecuadamente al tr
 
 ### Comunicación con el manipulador
 
-![panel](/PanelDeControl.png)
+![panel](/src/PanelDeControl.png)
 
 El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre el computador y ese controlador, y no alimenta los motores directamente.
 
@@ -224,7 +224,7 @@ El T3-401S tiene un controlador integrado. EPSON RC+ actúa como interfaz entre 
 
 El gripper sujeta cada objeto con una ventosa conectada a un generador de vacío. El robot activa o desactiva el vacío con una salida digital.
 
-![griper](/GripperIso.png)
+![griper](/src/GripperIso.png)
 
 ### Componentes
 
@@ -415,7 +415,7 @@ La rutina de paletizado fue validada exitosamente en el entorno de simulación d
 
 
 <video width="640" height="360" controls>
-  <source src="simulacion.mp4" type="video/mp4">
+  <source src="src/simulacion.mp4" type="video/mp4">
   Tu navegador no soporta videos.
 </video>
 
