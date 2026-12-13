@@ -162,8 +162,9 @@ def control_loop(self):
     self.publish(v, w)
 ```
 
-> 📷 **Insertar:** GIF o captura del movimiento manual (`images/manual.gif`).
+> 📷 **Insertar:** GIF o captura del movimiento manual (`img/`).
 
+![gif](img/salida.gif)
 ---
 
 ## 5. Acciones complementarias y trayectorias automáticas
@@ -211,28 +212,21 @@ La tortuga dibuja la inicial de cada nombre y apellido de los integrantes. Cada 
 
 | Integrante | Nombre completo | Iniciales | Teclas |
 |---|---|---|:---:|
-| [Integrante 1] | [Nombre Apellido1 Apellido2] | [N, A, A] | [`X`, `Y`, `Z`] |
-| [Integrante 2] | [Nombre Apellido1 Apellido2] | [N, A, A] | [`X`, `Y`, `Z`] |
+| Diego | Diego Fernandez | D F | [`D`, `G`] |
+| Aalejandro | Ajezandro Zapata | A Z | [`H`, `Z`] |
 
 
-**Conflicto con teclas reservadas.** Las teclas `S`, `T`, `R`, `P`, `A`, `Q` y `X` ya tienen otra función. Si una inicial coincide con ellas, se le asigna una tecla alternativa y se documenta aquí (por ejemplo, la letra `P` en la tecla `V`).
+**Conflicto con teclas reservadas.** Las teclas `S`, `T`, `R`, `P`, `A`, `Q` y `X` ya tienen otra función. Si una inicial coincide con ellas, se le asignó una tecla alternativa .
 
-### Trazado de las letras de referencia
-
-| Letra | Trazos |
-|:---:|---|
-| `M` | Subir `2s`, bajar en diagonal hasta la mitad, subir en diagonal, bajar `2s`. |
-| `F` | Subir `2s`, barra superior, retroceder sobre ella, bajar `s`, barra central. |
-| `C` | Arco de 270° de radio `s`. |
 
 Cada trazo se orienta con `Path.face(ángulo)` (orientación absoluta por el camino más corto) y la escala `s` ajusta el tamaño de toda la letra. Para agregar una letra basta definir su función y una entrada en el diccionario `LETTERS`:
 
 ```python
 LETTERS = {
-    'm': (letter_m, (1.5, 3.0), 1.4),   # tecla: (función, posición inicial (x, y), escala)
-    'f': (letter_f, (4.5, 3.0), 1.4),
-    'c': (letter_c, (8.0 + 1.4 * math.cos(math.pi / 4), 4.5 + 1.4 * math.sin(math.pi / 4)), 1.4),
-}
+    'd': (letter_d, (2.2, 7.0), 1.0),
+    'g': (letter_f, (7.2, 7.0), 1.0),
+    'h': (letter_a, (2.2, 1.5), 1.0),
+    'z': (letter_z, (7.2, 3.5), 1.0),
 ```
 
 > 📷 **Insertar:** captura de la ventana de turtlesim con todas las letras dibujadas (`images/letras.png`).
