@@ -140,6 +140,8 @@ ros2 run my_turtle_controller move_turtle
 | `←` | Girar a la izquierda | `angular.z = +2.0` |
 | `→` | Girar a la derecha | `angular.z = -2.0` |
 
+![gif](img/salida.gif)
+
 ### Decisiones de diseño
 
 - **Lectura sin bloqueo.** La terminal se pone en modo `cbreak` y se lee `stdin` con `select` y `os.read`. No se usa `input()` porque detendría el ciclo de ROS hasta presionar Enter. `Ctrl+C` sigue funcionando y la configuración de la terminal se restaura siempre en el bloque `finally`.
@@ -162,9 +164,9 @@ def control_loop(self):
     self.publish(v, w)
 ```
 
-> 📷 **Insertar:** GIF o captura del movimiento manual (`img/`).
 
-![gif](img/salida.gif)
+
+
 ---
 
 ## 5. Acciones complementarias y trayectorias automáticas
@@ -181,11 +183,15 @@ Todas las acciones están en `move_turtle.py` como funciones independientes y se
 | `Q` | Detiene por completo el movimiento | `stop_turtle()` |
 | `X` | Sale del programa de forma segura | `handle_key('x')` |
 
+![](img/cuadrado.png)
+
 ### Trayectorias sin bloqueo
 
 Una figura es una lista de pasos `('mv', v, w, ticks)` o `('call', funcion)`. El temporizador de 20 Hz consume un tick por ciclo, de modo que el nodo sigue leyendo el teclado y atendiendo las suscripciones mientras dibuja. `Q` vacía la lista y detiene la tortuga en el siguiente ciclo.
 
 El tiempo se cuantiza en ciclos de `DT = 0.05 s`. Para que la distancia y el ángulo sean exactos, `Path.forward()` y `Path.turn()` recalculan la velocidad con `v = distancia / (ticks · DT)` y `w = ángulo / (ticks · DT)`.
+
+![](img/triangulo.png)
 
 | Figura | Construcción | Parámetros |
 |---|---|---|
@@ -200,7 +206,7 @@ El tiempo se cuantiza en ciclos de `DT = 0.05 s`. Para que la distancia y el án
 2. Cuando el error de orientación es menor de 0.2 rad, avanza a 1.5 hacia el centro.
 3. Lejos de los bordes avanza a 2.0 con un giro suave de 0.6 rad/s, que genera un recorrido curvo.
 
-> 📷 **Insertar:** capturas del cuadrado, el triángulo y la patrulla (`images/figuras.png`, `images/patrulla.gif`).
+![](img/patrulla.png)
 
 ---
 
@@ -213,7 +219,7 @@ La tortuga dibuja la inicial de cada nombre y apellido de los integrantes. Cada 
 | Integrante | Nombre completo | Iniciales | Teclas |
 |---|---|---|:---:|
 | Diego | Diego Fernandez | D F | [`D`, `G`] |
-| Aalejandro | Ajezandro Zapata | A Z | [`H`, `Z`] |
+| Aalejandro | Alejandro Zapata | A Z | [`H`, `Z`] |
 
 
 **Conflicto con teclas reservadas.** Las teclas `S`, `T`, `R`, `P`, `A`, `Q` y `X` ya tienen otra función. Si una inicial coincide con ellas, se le asignó una tecla alternativa .
@@ -229,7 +235,7 @@ LETTERS = {
     'z': (letter_z, (7.2, 3.5), 1.0),
 ```
 
-> 📷 **Insertar:** captura de la ventana de turtlesim con todas las letras dibujadas (`images/letras.png`).
+![](img/letras.png)
 
 ---
 
@@ -271,7 +277,7 @@ La normalización con `atan2(sin, cos)` mantiene el error en $[-\pi, \pi]$ y hac
 ros2 run my_turtle_controller turtle_follower --ros-args -p k_lin:=2.0 -p dist_stop:=0.8
 ```
 
-> 📷 **Insertar:** captura o GIF con ambas tortugas y el rastro del seguimiento (`images/lider_seguidor.gif`).
+![](img/salida2.gif)
 
 ---
 
@@ -325,7 +331,6 @@ $ ros2 node list
 /turtlesim
 ```
 
-> 📷 **Insertar:** `images/node_list.png`
 
 ### 9.2 `ros2 topic list`
 
@@ -354,7 +359,6 @@ $ ros2 topic list -t
 ...
 ```
 
-> 📷 **Insertar:** `images/topic_list.png`
 
 ### 9.3 `ros2 topic echo /turtle1/pose`
 
@@ -370,7 +374,6 @@ angular_velocity: 0.0
 ---
 ```
 
-> 📷 **Insertar:** `images/topic_echo_pose.png`
 
 ### 9.4 `ros2 topic info /turtle1/cmd_vel`
 
@@ -383,7 +386,6 @@ Publisher count: 1
 Subscription count: 1
 ```
 
-> 📷 **Insertar:** `images/topic_info.png`
 
 ### 9.5 `ros2 service list`
 
@@ -401,8 +403,7 @@ $ ros2 service list
 /turtle2/set_pen
 ...
 ```
-
-> 📷 **Insertar:** `images/service_list.png`
+![](img/listas.png)
 
 ### 9.6 `rqt_graph`
 
@@ -410,13 +411,12 @@ Dibuja el grafo de computación: nodos como óvalos y tópicos como flechas entr
 
 ```bash
 sudo apt install -y ros-lyrical-rqt ros-lyrical-rqt-graph    # solo la primera vez
-ros2 run rqt_graph rqt_graph
+ros2 run rqt_graph rqt_graph    
 ```
 
 Si el grafo no muestra los nodos o aparece incompleto, se actualiza con el botón de refrescar y, si sigue desactualizado, con `ros2 daemon stop && ros2 daemon start`.
 
-> 📷 **Insertar:** `images/rqt_graph.png`
-
+![](img/rosgraph.svg)
 ---
 
 ## 10. Diagrama de flujo
@@ -463,33 +463,15 @@ Los archivos completos están en [`src/my_turtle_controller/my_turtle_controller
 
 
 
-## 12. Evidencias de funcionamiento
-
-| Evidencia | Archivo |
-|---|---|
-| Movimiento manual con las flechas | `images/manual.gif` |
-| Cuadrado y triángulo | `images/figuras.png` |
-| Trayectoria automática (patrulla) | `images/patrulla.gif` |
-| Letras personalizadas | `images/letras.png` |
-| Sistema líder-seguidor | `images/lider_seguidor.gif` |
-| Salida de `ros2 node list`, `topic list`, `topic echo`, `topic info` y `service list` | [§9](#9-verificación-de-la-arquitectura-ros-2) y `evidencias/consola/*.txt` |
-| Arquitectura en `rqt_graph` | `images/rqt_graph.png` |
-
-> 📷 **Insertar** cada archivo con `![descripción](images/archivo.png)` junto a su descripción.
-
 ---
 
-## 13. Video explicativo
 
-Duración máxima: **10 minutos**. Estructura exigida:
 
-1. **Introducción oficial** del laboratorio LabSIR. <!-- Agregar manualmente -->
-2. **Presentación del equipo:** diapositiva con integrantes, nombres y aportes.
-3. **Análisis, desarrollo e implementación:** explicación del código, decisiones técnicas y funcionamiento.
-4. **Arquitectura ROS 2:** nodos, tópicos y servicios utilizados.
-5. **Conclusiones:** reflexiones del equipo y aprendizajes.
+## 13. Video demostrativo
+Se encuentra en la carpeta img de este repositorio !<video width="640" controls>
+  <source src="./img/demostracion.mp4" type="video/mp4">
+</video>
 
-[![Video del laboratorio](https://img.youtube.com/vi/[ID_VIDEO]/maxresdefault.jpg)](https://youtu.be/[ID_VIDEO])
 
 ---
 
@@ -498,12 +480,12 @@ Duración máxima: **10 minutos**. Estructura exigida:
 - Los nodos de ROS 2 se comunican por tópicos para flujos continuos (velocidad y pose) y por servicios para acciones puntuales (crear una tortuga, mover el lápiz, teletransportar).
 - Un único temporizador que publica el `Twist` y una lista de pasos por trayectoria permiten dibujar figuras sin bloquear la lectura del teclado ni las suscripciones.
 - El seguimiento con un controlador proporcional sobre la distancia y el error angular normalizado lleva a `turtle2` hasta la zona de parada. El caso de giro en sitio evita que avance en dirección contraria al líder.
-- [Agregar conclusiones propias del equipo: dificultades, ajustes de parámetros, mejoras posibles.]
+
 
 
 ## Referencias
 
-<!-- Agregar manualmente la referencia de Intro Linux -->
+
 - [LabSIR UN. Intro ROS 2 Lyrical Luth (instalación en Ubuntu 26.04)](https://github.com/labsir-un/Robotica_2026-II_Instalacion_ROS2_Lyrical_Ubuntu_26.04)
 - [LabSIR UN. Intro Turtlesim con ROS 2 Lyrical Luth](https://github.com/labsir-un/Robotica_2026-II_Turtlesim_ROS2_Lyrical)
 - [LabSIR UN. Arquitectura de funcionamiento de ROS 2 Lyrical Luth](https://github.com/labsir-un/Robotica_2026-II_Arquitectura_Funcionamiento_ROS2_Graph)

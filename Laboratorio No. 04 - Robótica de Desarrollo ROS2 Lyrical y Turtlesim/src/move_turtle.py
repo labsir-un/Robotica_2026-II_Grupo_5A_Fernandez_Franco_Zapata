@@ -111,37 +111,66 @@ def triangle(side=2.0):
         path.forward(side).turn(2.0 * math.pi / 3.0)   # ángulo externo: 120 grados
     return path
 
+def letter_d(path, s):
+    h = 2.0 * s
 
-def letter_m(path, s):
-    h, w = 2.0 * s, 1.2 * s
-    slope = math.atan2(h / 2.0, w / 2.0)
-    diag = math.hypot(w / 2.0, h / 2.0)
+    # Tallo vertical
     path.face(math.pi / 2).forward(h)
-    path.face(-slope).forward(diag)
-    path.face(slope).forward(diag)
-    path.face(-math.pi / 2).forward(h)
+
+    # Curva hacia la derecha para cerrar la D
+    path.face(0.0).arc(h / 2, -math.pi)
 
 
 def letter_f(path, s):
     h, w = 2.0 * s, 1.0 * s
-    path.face(math.pi / 2).forward(h)          # tallo
-    path.face(0.0).forward(w)                  # barra superior
-    path.face(math.pi).forward(w)              # regreso sobre el mismo trazo
-    path.face(-math.pi / 2).forward(h / 2.0)   # bajar a la mitad
-    path.face(0.0).forward(0.8 * w)            # barra central
+
+    path.face(math.pi / 2).forward(h)
+    path.face(0.0).forward(w)
+    path.face(math.pi).forward(w)
+    path.face(-math.pi / 2).forward(h / 2)
+    path.face(0.0).forward(0.8 * w)
 
 
-def letter_c(path, s):
-    path.face(3.0 * math.pi / 4.0)             # tangente en el punto inicial
-    path.arc(s, 1.5 * math.pi)                 # arco de 270 grados
+def letter_a(path, s):
+    h, w = 2.0 * s, 1.2 * s
+
+    angle = math.atan2(h, w / 2)
+    diag = math.hypot(h, w / 2)
+
+    # Primera diagonal
+    path.face(angle).forward(diag)
+
+    # Segunda diagonal
+    path.face(-angle).forward(diag)
+
+    # Subir hasta la mitad del lado derecho
+    path.face(math.pi / 2).forward(h / 2)
+
+    # Barra horizontal central
+    path.face(math.pi).forward(w)
+
+
+def letter_z(path, s):
+    h, w = 2.0 * s, 1.2 * s
+
+    diag = math.hypot(w, h)
+
+    # Barra superior
+    path.face(0.0).forward(w)
+
+    # Diagonal descendente
+    path.face(math.atan2(-h, -w)).forward(diag)
+
+    # Barra inferior
+    path.face(0.0).forward(w)
 
 
 # tecla -> (función de dibujo, posición inicial, escala)
 LETTERS = {
-    'm': (letter_m, (1.5, 3.0), 1.4),
-    'f': (letter_f, (4.5, 3.0), 1.4),
-    'c': (letter_c, (8.0 + 1.4 * math.cos(math.pi / 4),
-                     4.5 + 1.4 * math.sin(math.pi / 4)), 1.4),
+    'd': (letter_d, (2.2, 7.0), 1.0),
+    'g': (letter_f, (7.2, 7.0), 1.0),
+    'h': (letter_a, (2.2, 1.5), 1.0),
+    'z': (letter_z, (7.2, 3.5), 1.0),
 }
 
 
